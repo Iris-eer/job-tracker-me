@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=34ee910f-ab1b-49bb-a254-8086e1a42de4
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>求职追踪</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f0a63c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="求职追踪">
+<link rel="manifest" href="manifest.json">
+<style>
+  :root{
+    --bg:#faf1de; --panel:#fffdf6; --ink:#4d3d28; --muted:#a8916e;
+    --line:#efe3c6; --brand:#f0a63c; --brand-soft:#fff1d0;
+    --shadow:0 1px 3px rgba(150,110,40,.08),0 6px 18px rgba(150,110,40,.07);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(180deg,#fdf7ea 0%,#f9efdb 100%);background-color:var(--bg);
+    color:var(--ink);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:46px;height:46px;border-radius:13px;overflow:hidden;flex:0 0 auto;
+    box-shadow:0 2px 6px rgba(150,110,40,.18)}
+  .logo img{width:100%;height:100%;object-fit:cover;display:block}
+  h1{font-size:22px;margin:0;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .btn{cursor:pointer;border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;
+    transition:.15s;font-family:inherit}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:#e0912a}
+  .btn-ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{background:#f4e8cc}
+  .btn-tiny{padding:6px 10px;font-size:13px;border-radius:8px}
+  .top-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+  .stat{background:var(--panel);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .stat .n{font-size:26px;font-weight:700;line-height:1}
+  .stat .l{color:var(--muted);font-size:12.5px;margin-top:8px}
+  .stat.accent .n{color:var(--brand)}
+
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);
+    padding:14px 16px;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px}
+  .seg{display:inline-flex;background:#f4e8cc;border-radius:10px;padding:3px}
+  .seg-btn{border:none;background:transparent;padding:8px 16px;border-radius:8px;font-size:14px;
+    font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit}
+  .seg-btn.active{background:#fff;color:var(--brand);box-shadow:var(--shadow)}
+  .toolbar input,.toolbar select{font-family:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);
+    border-radius:9px;background:#fff;color:var(--ink);outline:none}
+  .toolbar input:focus,.toolbar select:focus{border-color:var(--brand)}
+  .toolbar .search{flex:1;min-width:200px}
+  .count{margin-left:auto;color:var(--muted);font-size:13px}
+
+  .alert{display:none;align-items:center;gap:12px;background:#fff7ec;border:1px solid #f3d9a8;
+    color:#9a6a12;border-radius:12px;padding:13px 16px;margin-bottom:14px;font-size:14px}
+  .alert .ic{font-size:20px}
+  .alert b{color:#c87a16}
+  .alert .alert-text{flex:1 1 auto;min-width:0}
+  .alert .alert-ops{display:flex;gap:8px;flex-shrink:0}
+  .alert .alert-ops .btn{border-color:#e8c98c;color:#9a6a12}
+  .alert .alert-ops .btn:hover{background:#fbeecd}
+  tr.flash{background:#fff3cd !important;box-shadow:inset 3px 0 0 #f0a500}
+  @keyframes flashPulse{0%,100%{background:#fff3cd}50%{background:#ffe8a3}}
+  tr.flash{animation:flashPulse 1s ease 2}
+  tr.stale-hl{background:#fff8c5 !important;box-shadow:inset 3px 0 0 #f0c000}
+  tr.stale-hl:hover{background:#fff3b0 !important}
+
+  .panel{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{text-align:left;color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.3px;
+    padding:14px 16px;border-bottom:1px solid var(--line);background:#fbf4e0;white-space:nowrap}
+  tbody td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tbody tr:hover{background:#fffaf0}
+  tbody tr:last-child td{border-bottom:none}
+  .co{font-weight:600}
+  .role{color:var(--ink)}
+  .link{color:var(--brand);text-decoration:none;font-size:13px}
+  .link:hover{text-decoration:underline}
+  .tag{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+  .tag.s-已投递{background:#f3ead4;color:#8a7351}
+  .tag.s-已查看{background:#f0e9ff;color:#7b4ddb}
+  .tag.s-初筛中{background:#fff1e0;color:#c87a16}
+  .tag.s-面试{background:#e3f6f3;color:#128a7c}
+  .tag.s-已收到Offer{background:#e6f7ea;color:#1f9d4b}
+  .tag.s-已拒绝{background:#fdeaea;color:#d23b3b}
+  .tag.s-default{background:#f3ead4;color:#8a7351}
+  .tbl-sel{font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;
+    padding:5px 8px;background:#fff;color:var(--ink);cursor:pointer;max-width:140px}
+  .tbl-sel:focus{border-color:var(--brand)}
+  .warn{color:#c87a16;font-size:12px;margin-left:6px}
+  .ops{display:flex;gap:8px}
+
+  .empty{padding:60px 20px;text-align:center;color:var(--muted)}
+  .empty .big{font-size:40px;margin-bottom:10px}
+
+  /* kanban */
+  #kanban{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px}
+  .kcol{flex:0 0 256px;background:#fbf4e0;border-radius:14px;padding:12px;display:flex;flex-direction:column;min-height:160px}
+  .khead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .khead .kmeta{color:var(--muted);font-size:12.5px;font-weight:600}
+  .kbody{display:flex;flex-direction:column;gap:10px;flex:1}
+  .kempty{color:#c2c7cf;font-size:13px;text-align:center;padding:14px 0}
+  .kadd{margin-top:9px;font-size:12.5px;color:var(--brand);cursor:pointer;text-align:center;
+    padding:7px;border:1px dashed #e9d3a2;border-radius:9px}
+  .kadd:hover{background:#fff1d0}
+  .mgroup{display:flex;flex-direction:column;gap:7px}
+  .mgroup:first-child .mhead{border-top:none;margin-top:0}
+  .mhead{font-size:12px;font-weight:700;color:var(--muted);padding:6px 4px 1px;
+    border-top:1px solid var(--line);margin-top:3px}
+  .mtoggle{display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none;
+    color:var(--ink);font-size:12.5px}
+  .mtoggle:hover{color:var(--brand)}
+  .mar{font-size:9px;color:var(--muted);transition:transform .15s}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:7px 2px 3px}
+  .cal-w{text-align:center;font-size:10px;color:var(--muted);padding:1px 0;font-weight:600}
+  .cal-cell{text-align:center;font-size:11px;padding:3px 0;border-radius:6px;color:var(--muted);line-height:1.4}
+  .cal-cell.empty{opacity:0}
+  .cal-cell.has{background:#ffd24a;color:#6d4a0a;font-weight:700;cursor:default}
+  .cal-cell.today{box-shadow:inset 0 0 0 1px var(--brand)}
+  .kcompact{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px;
+    cursor:pointer;transition:.12s;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .kcompact:hover{border-color:#e9d3a2;box-shadow:var(--shadow)}
+  .kcompact .cd{font-size:11.5px;color:var(--muted);flex:0 0 auto}
+  .kcompact .cc{font-weight:600;font-size:13.5px;flex:0 1 auto;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .kcompact .cr{font-size:12.5px;color:#8a7351;flex:1 1 auto;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dgroup{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+  .dgroup:first-child{margin-top:0}
+  .dhead{font-size:12.5px;font-weight:700;color:var(--ink);padding:2px 4px;
+    display:flex;align-items:center;gap:6px}
+  .dhead .dc{font-weight:500;color:var(--muted);font-size:11.5px;margin-left:0}
+  .date-sep td{background:#faf1d8;color:var(--ink);font-weight:700;font-size:13px;
+    border-top:2px solid #f0e0bc;padding:8px 12px}
+  .date-sep .dc{font-weight:500;color:var(--muted);font-size:12px;margin-left:8px}
+
+  /* modal */
+  .mask{position:fixed;inset:0;background:rgba(20,28,46,.42);display:none;align-items:flex-start;
+    justify-content:center;padding:40px 16px;z-index:50;overflow:auto}
+  .mask.show{display:flex}
+  .modal{background:#fff;width:100%;max-width:560px;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.25);
+    padding:26px 26px 22px;animation:pop .18s ease}
+  @keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+  .mig-tip{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:12px}
+  .mig-tip b{color:var(--ink)}
+  .mig-url{width:100%;height:120px;font-size:12px;line-height:1.6;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:10px 12px;
+    border:1px solid var(--line);border-radius:10px;resize:vertical;color:var(--ink);
+    background:#fffdf5;word-break:break-all;outline:none}
+  .mig-url:focus{border-color:var(--brand)}
+  .mig-btns{display:flex;gap:10px;margin-top:14px}
+  .mig-btns .btn{flex:1}
+  .modal h3{margin:0 0 18px;font-size:18px}
+  .field{margin-bottom:15px}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .field input,.field select{width:100%;font-family:inherit;font-size:14px;padding:10px 12px;
+    border:1px solid var(--line);border-radius:9px;outline:none;background:#fff;color:var(--ink)}
+  .field input:focus,.field select:focus{border-color:var(--brand)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .modal-ops{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+  .danger{color:#d23b3b}
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#4a3a24;color:#fff;
+    padding:11px 20px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+  .toast.show{opacity:1}
+  .khtail{display:flex;align-items:center;gap:8px;margin-left:auto}
+
+  /* layout: sidebar + main */
+  .layout{display:flex;gap:16px;align-items:flex-start}
+  .sidebar{flex:0 0 256px;display:flex;flex-direction:column;gap:13px;position:sticky;top:16px}
+  .main{flex:1;min-width:0}
+  .side-card{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px}
+  .side-title{font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:10px}
+  .side-sub{font-size:11.5px;color:var(--muted);font-weight:500}
+  .side-btn{margin-left:auto;border:none;background:transparent;cursor:pointer;font-family:inherit;
+    font-size:12px;padding:4px 7px;border-radius:8px;color:var(--muted);line-height:1}
+  .side-btn:hover{background:var(--brand-soft);color:var(--brand)}
+  .side-btn.on{background:var(--brand-soft);color:var(--brand)}
+
+  /* editable todo items */
+  .todo-edit{display:flex;gap:5px;align-items:center;margin-bottom:6px}
+  .todo-edit input.te-txt{flex:1;min-width:0;font-family:inherit;font-size:12.5px;padding:5px 8px;
+    border:1px solid var(--line);border-radius:8px;outline:none;background:#fff;color:var(--ink)}
+  .todo-edit input.te-txt:focus{border-color:var(--brand)}
+  .te-btn{flex:0 0 auto;border:none;background:var(--brand-soft);cursor:pointer;font-family:inherit;
+    font-size:11px;padding:5px 6px;border-radius:7px;color:var(--brand);line-height:1}
+  .te-btn.wknd{background:#f3ead4;color:#8a7351}
+  .te-btn.wknd.on{background:var(--brand);color:#fff}
+  .te-btn.del{background:#fdeaea;color:#d23b3b}
+  .te-add{display:flex;gap:5px;margin-top:6px}
+  .te-add input{flex:1;min-width:0;font-family:inherit;font-size:12.5px;padding:5px 8px;
+    border:1px solid var(--line);border-radius:8px;outline:none;background:#fff;color:var(--ink)}
+  .te-add input:focus{border-color:var(--brand)}
+  .te-hint{margin-top:7px;font-size:11px;color:var(--muted);line-height:1.5}
+
+  /* weekly todos */
+  .day-card{border:1px solid var(--line);border-radius:11px;padding:9px 10px;margin-bottom:9px}
+  .day-card:last-child{margin-bottom:0}
+  .day-card.today{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+  .day-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .day-date{font-weight:700;font-size:13px}
+  .day-week{font-size:11.5px;color:var(--muted)}
+  .todo{display:flex;align-items:flex-start;gap:7px;padding:4px 0;font-size:12.5px;line-height:1.35}
+  .todo input[type=checkbox]{margin-top:2px;flex:0 0 auto;width:15px;height:15px;accent-color:var(--brand);cursor:pointer}
+  .todo .lbl{flex:1;min-width:0}
+  .week-note{margin-top:7px;font-size:11.5px;color:var(--muted);background:var(--brand-soft);border-radius:8px;padding:7px 9px;line-height:1.5}
+
+  /* golden time */
+  .gold-block{margin-bottom:12px}
+  .gold-block:last-child{margin-bottom:0}
+  .gold-head{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .gold-item{display:flex;align-items:center;gap:7px;padding:4px 0;font-size:12.5px}
+  .gold-item input[type=checkbox]{flex:0 0 auto;width:15px;height:15px;accent-color:var(--brand);cursor:pointer}
+  .gold-item .t{flex:1;min-width:0}
+  .gold-item .x{color:#c2c7cf;cursor:pointer;font-size:13px;flex:0 0 auto;padding:0 2px}
+  .gold-item .x:hover{color:#d23b3b}
+  .gold-add{display:flex;gap:6px;margin-top:6px}
+  .gold-add input{flex:1;min-width:0;padding:6px 9px;border:1px solid var(--line);border-radius:8px;
+    font-family:inherit;font-size:12.5px;outline:none;color:var(--ink)}
+  .gold-add input:focus{border-color:var(--brand)}
+
+  @media(max-width:820px){
+    .layout{flex-direction:column}
+    .sidebar{flex:1 1 auto;width:100%;position:static}
+    .main{width:100%}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .row2{grid-template-columns:1fr}
+    .toolbar{gap:10px}
+    .toolbar .search{width:100%;flex:1 1 100%}
+    .toolbar select{flex:1;min-width:0}
+    .count{flex:1 1 100%;margin-left:0;text-align:right}
+    .top-actions{width:100%}
+    .top-actions .btn{flex:1}
+
+    /* 表格在手机上转为卡片式布局 */
+    .panel{overflow:visible;padding:10px}
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tbody tr{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;
+      background:#fff;box-shadow:var(--shadow)}
+    tbody tr:hover{background:#fff}
+    tbody td{border:none;display:flex;justify-content:space-between;align-items:center;
+      gap:14px;padding:10px 14px;text-align:right}
+    tbody td::before{content:attr(data-label);font-size:12.5px;color:var(--muted);
+      font-weight:600;text-align:left;flex:0 0 auto}
+    tbody td .ops{justify-content:flex-end}
+    .tbl-sel{max-width:none;flex:1}
+    tbody td.date-cell{display:none}
+    tbody tr.date-sep{border:none;box-shadow:none;background:transparent;margin:16px 0 4px}
+    tbody tr.date-sep td{background:#faf1d8;border-radius:10px;padding:9px 14px;
+      border-top:none;justify-content:flex-start}
+
+    /* 看板在手机上改为上下堆叠 */
+    #kanban{flex-direction:column;overflow-x:visible}
+    .kcol{flex:1 1 auto;width:100%}
+
+    /* 弹窗在小屏更好用 */
+    .mask{padding:16px 10px}
+    .modal{padding:20px 18px}
+  }
+  @media(max-width:380px){
+    .stats{grid-template-columns:1fr}
+    .stat .n{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo"><img src="apple-touch-icon.png" alt="求职追踪"></div>
+      <div>
+        <h1>求职追踪</h1>
+        <div class="sub">记录每一份投递 · 平台 / 公司 / 岗位 / 状态一目了然</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-ghost" id="btnExport">导出备份</button>
+      <button class="btn btn-ghost" id="btnImport">导入数据</button>
+      <button class="btn btn-ghost" id="btnMigrate" title="生成一条自带数据的链接，换设备/换网址时用">迁移链接</button>
+      <button class="btn btn-ghost" id="btnSync" title="通过同步码在手机与电脑间同步投递记录">☁ 云同步</button>
+      <button class="btn btn-primary" id="btnAdd">新增投递</button>
+      <input type="file" id="fileInput" accept="application/json" hidden>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <!-- 每日待办 -->
+      <div class="side-card">
+        <div class="side-title">📅 每日待办 <span class="side-sub" id="weekSub"></span>
+          <button class="side-btn" id="weekEditBtn" title="编辑待办项">✏️</button>
+        </div>
+        <div id="weekTodos"></div>
+      </div>
+
+      <!-- 黄金时间 -->
+      <div class="side-card">
+        <div class="side-title">⏰ 黄金时间</div>
+        <div id="golden"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="stats" id="stats"></section>
+
+      <div class="toolbar">
+        <div class="seg">
+          <button class="seg-btn active" data-view="table">表格</button>
+          <button class="seg-btn" data-view="kanban">看板</button>
+        </div>
+        <input class="search" id="search" placeholder="🔍 搜索公司 / 岗位 / 平台 / 地址 / 薪资…">
+        <select id="fPlatform"><option value="">全部平台</option></select>
+        <select id="fStatus"><option value="">全部状态</option></select>
+        <span class="count" id="count"></span>
+      </div>
+
+      <div class="alert" id="alert">
+        <span class="ic">⏰</span>
+        <div class="alert-text">有 <b id="alertN">0</b> 条「已投递」记录已超过 7 天未更新，可以主动跟进一下～</div>
+        <div class="alert-ops">
+          <button class="btn btn-ghost btn-tiny" id="alertLocate">定位跟进</button>
+          <button class="btn btn-ghost btn-tiny" id="alertClose">关闭提醒</button>
+        </div>
+      </div>
+
+      <div class="panel" id="tableView">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:118px">投递日期</th>
+              <th style="width:150px">招聘平台</th>
+              <th>公司名称</th>
+              <th>岗位名称</th>
+              <th>工作地址</th>
+              <th>薪资福利</th>
+              <th style="width:90px">投递链接</th>
+              <th style="width:118px">当前状态</th>
+              <th style="width:110px">操作</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty" id="empty" style="display:none">
+          <div class="big">🗂️</div>
+          <div>还没有任何投递记录，点击右上角「新增投递」开始吧</div>
+        </div>
+      </div>
+
+      <div id="kanban" style="display:none"></div>
+
+      <div class="empty" id="emptyK" style="display:none;background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow)">
+        <div class="big">🗂️</div>
+        <div>还没有任何投递记录，点击右上角「新增投递」开始吧</div>
+      </div>
+    </main>
+  </div>
+
+<!-- Modal -->
+<div class="mask" id="mask">
+  <div class="modal">
+    <h3 id="modalTitle">新增投递</h3>
+    <div class="row2">
+      <div class="field">
+        <label>投递日期</label>
+        <input type="date" id="mDate">
+      </div>
+      <div class="field">
+        <label>招聘平台</label>
+        <select id="mPlatform"></select>
+      </div>
+    </div>
+    <div class="field">
+      <label>公司名称</label>
+      <input type="text" id="mCompany" placeholder="如 腾讯 / 字节跳动">
+    </div>
+    <div class="field">
+      <label>岗位名称</label>
+      <input type="text" id="mRole" placeholder="如 后端开发工程师">
+    </div>
+    <div class="field">
+      <label>投递链接</label>
+      <input type="url" id="mLink" placeholder="https://…（选填）">
+    </div>
+    <div class="field">
+      <label>工作地址</label>
+      <input type="text" id="mAddress" placeholder="如 北京·朝阳区 / 远程（选填）">
+    </div>
+    <div class="field">
+      <label>薪资福利</label>
+      <input type="text" id="mSalary" placeholder="如 15-25K·14薪 / 五险一金（选填）">
+    </div>
+    <div class="field">
+      <label>当前状态</label>
+      <select id="mStatus"></select>
+    </div>
+    <div class="modal-ops">
+      <button class="btn btn-ghost" id="btnCancel">取消</button>
+      <button class="btn btn-primary" id="btnSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 迁移链接弹窗 -->
+<div class="mask" id="mmask">
+  <div class="modal">
+    <h3>迁移链接（自带数据）</h3>
+    <div class="mig-tip">复制下面的链接，在<b>任意设备的浏览器</b>打开，会自动把你当前的
+      <b id="migN">0</b> 条记录导入进去。<br>
+      适合「换了新网址 / 换手机」时使用。<span style="color:#b98a2a">不带这串参数的原始链接，打开仍然是全新的空白表格。</span></div>
+    <textarea id="migUrl" class="mig-url" readonly></textarea>
+    <div class="mig-btns">
+      <button class="btn btn-ghost" id="migClose">关闭</button>
+      <button class="btn btn-primary" id="migCopy">复制链接</button>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="smask">
+  <div class="modal">
+    <h3>☁ 云同步</h3>
+    <div class="mig-tip">本机首次使用：点「生成新码」→ 保存 → 「立即同步」把本机 <b id="syncN">0</b> 条记录上传云端。<br>
+      另一台设备：打开本页 → 点「☁ 云同步」→ 填<b>同一个同步码</b> → 保存 → 「立即同步」，两端记录按修改时间自动合并。
+      <span style="color:#b98a2a">数据仅存于你自己站点的私有存储，按同步码隔离；同步范围是投递记录（待办勾选、黄金时间属于本机偏好，不同步）。</span></div>
+    <div class="field">
+      <label>同步码（两端相同即可互相同步）</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="text" id="syncCode" placeholder="6 位字母数字" style="flex:1;min-width:140px;text-transform:uppercase;letter-spacing:2px">
+        <button class="btn btn-ghost" id="syncGen">生成新码</button>
+        <button class="btn btn-primary" id="syncSave">保存</button>
+      </div>
+    </div>
+    <div class="mig-tip" id="syncStatus">尚未同步过</div>
+    <div class="mig-btns">
+      <button class="btn btn-ghost" id="syncClose">关闭</button>
+      <button class="btn btn-primary" id="syncGo">立即同步</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY="jobTracker.v1";
+const PLATFORMS=["LinkedIn","企业官网","BOSS直聘","应届生求职","前程无忧","猎聘","智联招聘","其他"];
+const STATUSES=["已投递","已查看","初筛中","面试","已收到Offer","已拒绝"];
+const WEEK=["周一","周二","周三","周四","周五","周六","周日"];
+const SIDE_KEY="jobTracker.side.v1";
+let data=load();
+// 一次性迁移：已废弃的状态「考虑中」归入「初筛中」
+(function migrateStatus(){
+  if(!data.some(r=>r.status==="考虑中"))return;
+  data.forEach(r=>{if(r.status==="考虑中")r.status="初筛中";});
+  localStorage.setItem(KEY,JSON.stringify(data));
+})();
+let editingId=null;
+let view="table";
+let collapsedMonths=new Set();
+const ALERT_DISMISS_KEY="jobTracker.alertDismiss";
+let alertPersist=JSON.parse(localStorage.getItem(ALERT_DISMISS_KEY)||"null");
+let lastStaleIds=[];
+let lastStaleKey="";
+let highlightStale=false;
+let sidebar=loadSide();
+
+function loadSide(){try{const s=JSON.parse(localStorage.getItem(SIDE_KEY));
+  if(s&&typeof s==="object")return s;}catch(e){}
+  return {todos:{},golden:{am:[],pm:[]}};}
+function saveSide(){localStorage.setItem(SIDE_KEY,JSON.stringify(sidebar));}
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render();}
+
+function today(){const d=new Date();return d.toISOString().slice(0,10)}
+function daysBetween(d){if(!d)return null;const t=new Date(d+"T00:00:00");
+  const n=new Date();n.setHours(0,0,0,0);return Math.round((n-t)/86400000)}
+function briefDate(d){if(!d)return "—";const p=d.split("-");
+  return (p[1]&&p[2])?`${parseInt(p[1],10)}月${parseInt(p[2],10)}日`:d}
+function monthLabel(d){if(!d)return "未注明";const p=d.split("-");return p[1]?`${parseInt(p[1],10)}月`:"未注明"}
+const CAL_WEEK=["日","一","二","三","四","五","六"];
+function calHtml(recs){
+  const first=recs.find(r=>r.date&&/^\d{4}-\d{2}-\d{2}$/.test(r.date));
+  if(!first)return "";
+  const [y,mo]=first.date.split("-").map(Number);
+  const total=new Date(y,mo,0).getDate();
+  const firstDow=new Date(y,mo-1,1).getDay();
+  const cnt={};
+  recs.forEach(r=>{if(r.date)cnt[r.date]=(cnt[r.date]||0)+1;});
+  let cells="";
+  const n=new Date();
+  const tds=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;
+  for(let i=0;i<firstDow;i++)cells+='<div class="cal-cell empty"></div>';
+  for(let d=1;d<=total;d++){
+    const ds=`${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const nn=cnt[ds]||0;
+    cells+=`<div class="cal-cell${nn?" has":""}${ds===tds?" today":""}" title="${nn?`${mo}月${d}日 · ${nn} 条投递`:""}">${d}</div>`;
+  }
+  return `<div class="calgrid">${CAL_WEEK.map(w=>`<div class="cal-w">${w}</div>`).join("")}${cells}</div>`;
+}
+function compactBody(items,status){
+  const groups={};
+  items.forEach(r=>{const m=monthLabel(r.date);(groups[m]=groups[m]||[]).push(r);});
+  const months=Object.keys(groups).sort((a,b)=>{
+    if(a==="未注明")return 1;if(b==="未注明")return -1;
+    return parseInt(b,10)-parseInt(a,10);
+  });
+  return months.map(m=>{
+    const inMonth=[...groups[m]].sort((x,y)=>(y.date||"").localeCompare(x.date||""));
+    const byDay={};
+    inMonth.forEach(r=>{const day=r.date||"未注明";(byDay[day]=byDay[day]||[]).push(r);});
+    const days=Object.keys(byDay).sort((a,b)=>b.localeCompare(a));
+    const dayHtml=days.map(day=>{
+      const recs=byDay[day];
+      return `<div class="dgroup">
+        <div class="dhead">${briefDate(day)}<span class="dc">${recs.length} 条</span></div>
+        ${recs.map(r=>`<div class="kcompact" data-id="${r.id}">
+          <span class="cc">${esc(r.company)||"—"}</span>
+          <span class="cr">${esc(r.role)||"—"}</span>
+        </div>`).join("")}
+      </div>`;
+    }).join("");
+    const key=status+"|"+m;
+    const mCollapsed=collapsedMonths.has(key);
+    const cal=calHtml(inMonth);
+    const mhead=`<div class="mhead"><span class="mtoggle" data-m="${esc(key)}">
+        ${m}<span class="mar">${mCollapsed?"▸":"▾"}</span></span></div>`;
+    const bodyHtml=(mCollapsed&&cal)?cal:dayHtml;
+    return `<div class="mgroup">${mhead}${bodyHtml}</div>`;
+  }).join("");
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function esc(s){return (s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function statusClass(s){return STATUSES.includes(s)?("s-"+s):"s-default"}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1800)}
+
+function filtered(){
+  const q=document.getElementById("search").value.trim().toLowerCase();
+  const fp=document.getElementById("fPlatform").value;
+  const fs=document.getElementById("fStatus").value;
+  return data.filter(r=>{
+    if(view==="table"&&fs&&r.status!==fs)return false;
+    if(fp&&r.platform!==fp)return false;
+    if(q){const hay=(r.company+" "+r.role+" "+(r.platform||"")+" "+(r.address||"")+" "+(r.salary||"")).toLowerCase();
+      if(!hay.includes(q))return false}
+    return true;
+  }).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+}
+
+// ---- 每周待办 / 黄金时间 ----
+let todoEditing=false;
+const DEFAULT_TODO_ITEMS=[
+  {id:"deliver",  text:"每日投递新的工作岗位",        weekend:false},
+  {id:"followup", text:"跟进任务：跟进「已投递」公司", weekend:false},
+  {id:"knowledge",text:"知识更新：听一篇中文 & 英文播客",weekend:true},
+  {id:"learn",    text:"学习任务：背单词+复习",        weekend:false}
+];
+function ensureTodoItems(){
+  if(!Array.isArray(sidebar.todoItems)||!sidebar.todoItems.length)
+    sidebar.todoItems=DEFAULT_TODO_ITEMS.map(x=>({id:x.id,text:x.text,weekend:x.weekend}));
+  return sidebar.todoItems;
+}
+function dayState(ds){
+  ensureTodoItems();
+  if(!sidebar.todos[ds])sidebar.todos[ds]={};
+  sidebar.todoItems.forEach(it=>{
+    if(sidebar.todos[ds][it.id]===undefined)sidebar.todos[ds][it.id]=false;});
+  return sidebar.todos[ds];
+}
+function renderSide(){renderWeek();renderGolden();}
+function renderWeek(){
+  const now=new Date();now.setHours(0,0,0,0);
+  const ds=now.toISOString().slice(0,10);
+  const dw=now.getDay(); // 0=周日, 6=周六
+  const isWeekend=(dw===0||dw===6);
+  const st=dayState(ds);
+  const items=sidebar.todoItems;
+  const sub=document.getElementById("weekSub");
+  sub.textContent=isWeekend?"周末 · 仅显示标记项":"工作日 · 每天更新";
+  const btn=document.getElementById("weekEditBtn");
+  btn.classList.toggle("on",todoEditing);
+  btn.textContent=todoEditing?"✓":"✏️";
+  btn.title=todoEditing?"完成编辑":"编辑待办项";
+  const wrap=document.getElementById("weekTodos");
+  const dateLabel=`${now.getMonth()+1}月${now.getDate()}日 · ${WEEK[(dw+6)%7]}`;
+  let body;
+  if(todoEditing){
+    body=items.map((it,i)=>`<div class="todo-edit">
+        <input class="te-txt" data-i="${i}" value="${esc(it.text)}">
+        <button class="te-btn wknd${it.weekend?" on":""}" data-wi="${i}" title="周末也显示">休</button>
+        <button class="te-btn del" data-di="${i}" title="删除">✕</button>
+      </div>`).join("")
+      +`<div class="te-add"><input placeholder="新增一项…" id="teNew"><button class="te-btn" id="teAdd">添加</button></div>
+        <div class="te-hint">直接改文字即刻保存；「休」= 该项周末也显示</div>`;
+  }else{
+    const visible=items.filter(it=>!isWeekend||it.weekend);
+    body=visible.map(it=>`<div class="todo">
+        <input type="checkbox" data-day="${ds}" data-kind="${it.id}" ${st[it.id]?"checked":""}>
+        <span class="lbl">${esc(it.text)}</span></div>`).join("")
+      +(isWeekend?`<div class="week-note">周末放松一下 ☕ 只显示标了「休」的待办。</div>`:"");
+  }
+  wrap.innerHTML=`<div class="day-card today">
+      <div class="day-top"><span class="day-date">${dateLabel}</span><span class="day-week">今天</span></div>
+      ${body}
+    </div>`;
+  wrap.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.onchange=()=>{
+    dayState(cb.dataset.day)[cb.dataset.kind]=cb.checked;saveSide();
+  });
+  if(todoEditing){
+    wrap.querySelectorAll(".te-txt").forEach(inp=>inp.onchange=()=>{
+      const i=+inp.dataset.i,v=inp.value.trim();
+      if(v){sidebar.todoItems[i].text=v;saveSide();}else{inp.value=sidebar.todoItems[i].text;}
+    });
+    wrap.querySelectorAll("[data-wi]").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.wi;sidebar.todoItems[i].weekend=!sidebar.todoItems[i].weekend;
+      saveSide();renderSide();
+    });
+    wrap.querySelectorAll("[data-di]").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.di;
+      sidebar.todoItems.splice(i,1);saveSide();renderSide();
+    });
+    const doAdd=()=>{
+      const inp=document.getElementById("teNew"),v=inp.value.trim();
+      if(!v)return;
+      sidebar.todoItems.push({id:"t"+Date.now(),text:v,weekend:true});
+      inp.value="";saveSide();renderSide();
+    };
+    document.getElementById("teAdd").onclick=doAdd;
+    document.getElementById("teNew").onkeydown=e=>{if(e.key==="Enter")doAdd();};
+  }
+}
+function goldItem(it,i,slot){
+  return `<div class="gold-item"><input type="checkbox" data-gi="${slot}:${i}" ${it.done?"checked":""}>
+    <span class="t" style="${it.done?"text-decoration:line-through;color:var(--muted)":""}">${esc(it.text)}</span>
+    <span class="x" data-gi="${slot}:${i}" title="删除">✕</span></div>`;
+}
+function renderGolden(){
+  const wrap=document.getElementById("golden");
+  wrap.innerHTML=`
+    <div class="gold-block">
+      <div class="gold-head">投递黄金档</div>
+      <div class="gold-items">${sidebar.golden.am.map((it,i)=>goldItem(it,i,"am")).join("")}</div>
+      <div class="gold-add"><input placeholder="添加目标公司 / 任务…" id="goldAmInput">
+        <button class="btn btn-ghost btn-tiny" id="goldAmAdd">添加</button></div>
+    </div>
+    <div class="gold-block">
+      <div class="gold-head">跟进学习档</div>
+      <div class="gold-items">${sidebar.golden.pm.map((it,i)=>goldItem(it,i,"pm")).join("")}</div>
+      <div class="gold-add"><input placeholder="添加跟进 / 复盘 / 学习…" id="goldPmInput">
+        <button class="btn btn-ghost btn-tiny" id="goldPmAdd">添加</button></div>
+    </div>`;
+  wrap.querySelectorAll('.gold-item input').forEach(cb=>cb.onchange=()=>{
+    const [slot,idx]=cb.dataset.gi.split(":");sidebar.golden[slot][+idx].done=cb.checked;saveSide();
+  });
+  wrap.querySelectorAll('.gold-item .x').forEach(x=>x.onclick=()=>{
+    const [slot,idx]=x.dataset.gi.split(":");sidebar.golden[slot].splice(+idx,1);saveSide();renderSide();
+  });
+  const add=(slot,inpId,btnId)=>{
+    const i=document.getElementById(inpId);
+    document.getElementById(btnId).onclick=()=>{const v=i.value.trim();
+      if(v){sidebar.golden[slot].push({text:v,done:false});i.value="";saveSide();renderSide();}};
+    i.onkeydown=e=>{if(e.key==="Enter")document.getElementById(btnId).click();};
+  };
+  add("am","goldAmInput","goldAmAdd");
+  add("pm","goldPmInput","goldPmAdd");
+}
+
+function render(){
+  renderSide();
+  // stats
+  const total=data.length;
+  const interviewing=data.filter(r=>r.status==="面试").length;
+  const offer=data.filter(r=>r.status==="已收到Offer").length;
+  const screening=data.filter(r=>r.status==="初筛中").length;
+  const rejected=data.filter(r=>r.status==="已拒绝").length;
+  document.getElementById("stats").innerHTML=`
+    <div class="stat accent"><div class="n">${total}</div><div class="l">总投递数</div></div>
+    <div class="stat"><div class="n">${interviewing}</div><div class="l">面试中</div></div>
+    <div class="stat"><div class="n">${offer}</div><div class="l">已收到 Offer</div></div>
+    <div class="stat"><div class="n">${screening}</div><div class="l">初筛中</div></div>
+    <div class="stat"><div class="n">${rejected}</div><div class="l">已拒绝</div></div>`;
+
+  // platform filter options (standard + any extras present in data)
+  const fpSel=document.getElementById("fPlatform");
+  const curPlat=fpSel.value;
+  const extra=[...new Set(data.map(r=>r.platform).filter(Boolean))].filter(p=>!PLATFORMS.includes(p));
+  const plats=[...PLATFORMS,...extra];
+  fpSel.innerHTML='<option value="">全部平台</option>'+plats.map(p=>`<option>${p}</option>`).join("");
+  fpSel.value=curPlat;
+
+  // reminder alert
+  const stale=data.filter(r=>r.status==="已投递"&&daysBetween(r.date)>7);
+  const alert=document.getElementById("alert");
+  lastStaleIds=stale.map(r=>r.id).sort();
+  lastStaleKey=lastStaleIds.join(",");
+  if(stale.length){
+    document.getElementById("alertN").textContent=stale.length;
+    const dismissed=(alertPersist&&alertPersist.key===lastStaleKey);
+    alert.style.display=dismissed?"none":"flex";
+  }else{
+    alert.style.display="none";
+  }
+
+  // view toggle
+  document.getElementById("tableView").style.display=view==="table"?"block":"none";
+  document.getElementById("kanban").style.display=view==="kanban"?"flex":"none";
+  document.getElementById("fStatus").style.display=view==="table"?"":"none";
+  document.querySelectorAll(".seg-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+
+  const list=filtered();
+  document.getElementById("count").textContent=`共 ${list.length} 条`;
+
+  if(list.length===0){
+    document.getElementById("tbody").innerHTML="";
+    document.getElementById("empty").style.display=view==="table"?"block":"none";
+    document.getElementById("kanban").innerHTML="";
+    document.getElementById("emptyK").style.display=view==="kanban"?"block":"none";
+    if(view==="table")document.getElementById("empty").querySelector("div:last-child").textContent=
+      data.length===0?"还没有任何投递记录，点击右上角「新增投递」开始吧":"没有符合筛选条件的记录";
+    if(view==="kanban")document.getElementById("emptyK").querySelector("div:last-child").textContent=
+      data.length===0?"还没有任何投递记录，点击右上角「新增投递」开始吧":"没有符合筛选条件的记录";
+    return;
+  }
+  document.getElementById("empty").style.display="none";
+  document.getElementById("emptyK").style.display="none";
+
+  if(view==="table")renderTable(list);
+  else renderKanban(list);
+}
+
+function locateStale(){
+  if(!lastStaleIds.length){toast("没有需要跟进的记录");return;}
+  if(view!=="table"){view="table";}
+  highlightStale=true;
+  render();
+  const rows=[...document.querySelectorAll("#tbody tr[data-id]")]
+    .filter(tr=>lastStaleIds.includes(tr.dataset.id));
+  if(rows.length){
+    rows[0].scrollIntoView({behavior:"smooth",block:"center"});
+    rows.forEach(tr=>{tr.classList.add("flash");setTimeout(()=>tr.classList.remove("flash"),2000);});
+  }
+  const n=rows.length;
+  toast(n>1?`已定位到 ${n} 条待跟进记录（淡黄色高亮）`:"已定位到待跟进记录");
+}
+
+function renderTable(list){
+  const tb=document.getElementById("tbody");
+  let html="";
+  let prevDate=null;
+  list.forEach((r,i)=>{
+    if((r.date||"")!==prevDate){
+      const dateKey=r.date||"";
+      const cnt=list.slice(i).findIndex(x=>(x.date||"")!==dateKey);
+      const count=cnt===-1?list.length-i:cnt;
+      const d0=daysBetween(r.date);
+      const stale=r.status==="已投递"&&d0>7;
+      html+=`<tr class="date-sep"><td colspan="9">${r.date||"—"}${stale?' <span class="warn">⏰ 超7天可跟进</span>':''}<span class="dc">${count} 条投递</span></td></tr>`;
+      prevDate=r.date||"";
+    }
+    const d=daysBetween(r.date);
+    const stale=r.status==="已投递"&&d>7;
+    const hl=(highlightStale&&lastStaleIds.includes(r.id))?" stale-hl":"";
+    html+=`<tr data-id="${r.id}" class="${hl.trim()}">
+      <td class="date-cell" data-label=""></td>
+      <td data-label="招聘平台">${esc(r.platform)||"—"}</td>
+      <td class="co" data-label="公司名称">${esc(r.company)}</td>
+      <td class="role" data-label="岗位名称">${esc(r.role)}</td>
+      <td data-label="工作地址">${esc(r.address)||"—"}</td>
+      <td data-label="薪资福利">${esc(r.salary)||"—"}</td>
+      <td data-label="投递链接">${r.link?`<a class="link" href="${esc(r.link)}" target="_blank" rel="noopener">查看 ↗</a>`:"—"}</td>
+      <td data-label="当前状态"><span class="tag ${statusClass(r.status)}">${r.status}</span></td>
+      <td data-label="操作"><div class="ops">
+        <button class="btn btn-ghost btn-tiny" data-edit="${r.id}">编辑</button>
+        <button class="btn btn-ghost btn-tiny danger" data-del="${r.id}">删除</button>
+      </div></td>
+    </tr>`;
+  });
+  tb.innerHTML=html;
+  tb.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openModal(b.dataset.edit));
+  tb.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>del(b.dataset.del));
+}
+
+function renderKanban(list){
+  const wrap=document.getElementById("kanban");
+  wrap.innerHTML=STATUSES.map(s=>{
+    const items=list.filter(r=>r.status===s);
+    return `<div class="kcol">
+      <div class="khead"><span class="tag ${statusClass(s)}">${s}</span>
+        <span class="khtail"><span class="kmeta">${items.length}</span></span>
+      </div>
+      <div class="kbody">${items.length?compactBody(items,s):'<div class="kempty">—</div>'}</div>
+      <div class="kadd" data-add="${s}">+ 添加</div>
+    </div>`;
+  }).join("");
+  wrap.querySelectorAll(".mtoggle").forEach(h=>h.onclick=()=>{
+    const k=h.dataset.m;
+    if(collapsedMonths.has(k))collapsedMonths.delete(k);else collapsedMonths.add(k);
+    render();
+  });
+  wrap.querySelectorAll(".kcompact").forEach(c=>c.onclick=()=>openModal(c.dataset.id));
+  wrap.querySelectorAll(".kadd").forEach(a=>a.onclick=()=>openModal(null,a.dataset.add));
+}
+
+function openModal(id,presetStatus){
+  editingId=id||null;
+  const m=document.getElementById("mask");
+  document.getElementById("modalTitle").textContent=id?"编辑投递":"新增投递";
+  const r=id?data.find(x=>x.id===id):null;
+  document.getElementById("mDate").value=r?r.date:today();
+  document.getElementById("mPlatform").value=r?r.platform:PLATFORMS[0];
+  document.getElementById("mCompany").value=r?r.company:"";
+  document.getElementById("mRole").value=r?r.role:"";
+  document.getElementById("mLink").value=r?r.link:"";
+  document.getElementById("mAddress").value=r?r.address:"";
+  document.getElementById("mSalary").value=r?r.salary:"";
+  document.getElementById("mStatus").value=r?r.status:(presetStatus||"已投递");
+  m.classList.add("show");
+}
+function closeModal(){document.getElementById("mask").classList.remove("show")}
+
+function saveModal(){
+  const rec={
+    date:document.getElementById("mDate").value,
+    platform:document.getElementById("mPlatform").value,
+    company:document.getElementById("mCompany").value.trim(),
+    role:document.getElementById("mRole").value.trim(),
+    link:document.getElementById("mLink").value.trim(),
+    address:document.getElementById("mAddress").value.trim(),
+    salary:document.getElementById("mSalary").value.trim(),
+    status:document.getElementById("mStatus").value,
+    updated:Date.now()
+  };
+  if(!rec.company&&!rec.role){toast("请至少填写公司或岗位名称");return}
+  if(editingId){
+    const i=data.findIndex(x=>x.id===editingId);
+    if(i>-1)data[i]={...data[i],...rec};
+    toast("已更新");
+  }else{
+    rec.id=uid();
+    data.push(rec);
+    toast("已添加");
+  }
+  closeModal();save();
+}
+
+function del(id){
+  if(!confirm("确定删除这条投递记录？"))return;
+  data=data.filter(x=>x.id!==id);save();toast("已删除");
+}
+
+function exportData(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="求职追踪备份_"+today()+".json";
+  a.click();URL.revokeObjectURL(a.href);toast("已导出备份");
+}
+function importData(file){
+  const fr=new FileReader();
+  fr.onload=()=>{try{
+    const arr=JSON.parse(fr.result);
+    if(!Array.isArray(arr))throw 0;
+    const merged=data.concat(arr.filter(x=>x&&(x.company||x.role)).map(x=>({id:x.id||uid(),updated:x.updated||0,...x})));
+    data=merged;save();toast("已导入 "+arr.length+" 条");
+  }catch(e){toast("文件格式不正确")}};
+  fr.readAsText(file);
+}
+
+// init selects
+document.getElementById("mPlatform").innerHTML=PLATFORMS.map(p=>`<option>${p}</option>`).join("");
+document.getElementById("mStatus").innerHTML=STATUSES.map(s=>`<option>${s}</option>`).join("");
+document.getElementById("fStatus").innerHTML='<option value="">全部状态</option>'+
+  STATUSES.map(s=>`<option>${s}</option>`).join("");
+
+// events
+document.getElementById("btnAdd").onclick=()=>openModal();
+document.getElementById("btnCancel").onclick=closeModal;
+document.getElementById("btnSave").onclick=saveModal;
+document.getElementById("mask").onclick=e=>{if(e.target.id==="mask")closeModal()};
+document.getElementById("search").oninput=render;
+document.getElementById("fPlatform").onchange=render;
+document.getElementById("fStatus").onchange=render;
+document.getElementById("btnExport").onclick=exportData;
+document.getElementById("btnImport").onclick=()=>document.getElementById("fileInput").click();
+document.getElementById("fileInput").onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=""};
+document.querySelectorAll(".seg-btn").forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
+document.getElementById("weekEditBtn").onclick=()=>{todoEditing=!todoEditing;renderSide();};
+document.getElementById("alertClose").onclick=()=>{
+  const alert=document.getElementById("alert");
+  alert.style.display="none";
+  highlightStale=false;
+  if(view==="table")render();
+  alertPersist={key:lastStaleKey};
+  localStorage.setItem(ALERT_DISMISS_KEY,JSON.stringify(alertPersist));
+};
+document.getElementById("alertLocate").onclick=locateStale;
+// ---- 迁移链接：把当前数据编进 URL hash，换网址/换设备时自动带回 ----
+function b64enc(s){
+  return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64dec(s){
+  s=s.replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length%4)s+="=";
+  return decodeURIComponent(escape(atob(s)));
+}
+function buildMigrateLink(){
+  const u=new URL(location.href);
+  u.hash="d="+b64enc(JSON.stringify(data));
+  return u.toString();
+}
+function clearMigrateHash(){
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+}
+function openMigrate(){
+  document.getElementById("migN").textContent=data.length;
+  document.getElementById("migUrl").value=buildMigrateLink();
+  document.getElementById("mmask").classList.add("show");
+}
+function closeMigrate(){document.getElementById("mmask").classList.remove("show")}
+function restoreFromHash(){
+  try{
+    const m=location.hash.match(/d=([A-Za-z0-9\-_]+)/);
+    if(!m)return;
+    const arr=JSON.parse(b64dec(m[1]));
+    clearMigrateHash();
+    if(!Array.isArray(arr)||!arr.length)return;
+    const seen=new Set(data.map(r=>r.id));
+    const add=arr.filter(x=>x&&(x.company||x.role)&&!seen.has(x.id));
+    if(!add.length){toast("这些记录本机已存在，无需重复导入");return;}
+    if(!confirm(`链接中携带 ${add.length} 条投递记录。\n是否导入到本设备？\n\n（当前已有 ${data.length} 条，导入是追加合并，不会覆盖）`))return;
+    data=data.concat(add.map(x=>({id:x.id||uid(),updated:x.updated||0,...x})));
+    save();
+    toast("已导入 "+add.length+" 条记录");
+  }catch(e){/* hash 无效则忽略 */}
+}
+document.getElementById("btnMigrate").onclick=openMigrate;
+
+/* ===== 云同步（Netlify Functions + Blobs） ===== */
+const SYNC_CODE_KEY="jobTracker.sync.code";
+const SYNC_LAST_KEY="jobTracker.sync.last";
+function getSyncCode(){return localStorage.getItem(SYNC_CODE_KEY)||""}
+function genSyncCode(){
+  const abc="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let out="";for(let i=0;i<6;i++)out+=abc[Math.floor(Math.random()*abc.length)];
+  return out;
+}
+function mergeRecords(local,remote){
+  const map=new Map();
+  (Array.isArray(local)?local:[]).forEach(r=>{if(r&&r.id)map.set(r.id,r)});
+  (Array.isArray(remote)?remote:[]).forEach(r=>{
+    if(!r||!r.id||!(r.company||r.role))return;
+    const cur=map.get(r.id);
+    if(!cur||(r.updated||0)>(cur.updated||0))map.set(r.id,r);
+  });
+  return [...map.values()];
+}
+let syncing=false;
+async function syncNow(){
+  const code=getSyncCode().trim().toUpperCase();
+  if(!/^[A-Z0-9]{4,32}$/.test(code)){toast("请先保存有效的同步码");return;}
+  if(syncing)return;syncing=true;
+  const go=document.getElementById("syncGo");go.disabled=true;go.textContent="同步中…";
+  try{
+    const res=await fetch("/api/sync?code="+encodeURIComponent(code));
+    if(!res.ok)throw new Error("云端返回 "+res.status);
+    const remote=await res.json();
+    const before=data.length;
+    const merged=mergeRecords(data,remote.records||[]);
+    const added=merged.length-before;
+    const put=await fetch("/api/sync?code="+encodeURIComponent(code),{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({records:merged})
+    });
+    if(!put.ok)throw new Error("上传失败 "+put.status);
+    data=merged;save();
+    localStorage.setItem(SYNC_LAST_KEY,String(Date.now()));
+    document.getElementById("syncStatus").textContent="上次同步："+new Date().toLocaleString("zh-CN");
+    toast(added>0?("同步完成：新增 "+added+" 条，本机共 "+data.length+" 条"):"同步完成：已与云端一致，共 "+data.length+" 条");
+    setTimeout(closeSync,600);
+  }catch(err){
+    toast("同步失败："+err.message);
+  }finally{
+    syncing=false;go.disabled=false;go.textContent="立即同步";
+  }
+}
+function openSync(){
+  document.getElementById("syncCode").value=getSyncCode()||genSyncCode();
+  document.getElementById("syncN").textContent=data.length;
+  const last=localStorage.getItem(SYNC_LAST_KEY);
+  document.getElementById("syncStatus").textContent=last?("上次同步："+new Date(+last).toLocaleString("zh-CN")):"尚未同步过";
+  document.getElementById("smask").classList.add("show");
+}
+function closeSync(){document.getElementById("smask").classList.remove("show")}
+document.getElementById("btnSync").onclick=openSync;
+document.getElementById("syncClose").onclick=closeSync;
+document.getElementById("smask").onclick=e=>{if(e.target.id==="smask")closeSync()};
+document.getElementById("syncGen").onclick=()=>{document.getElementById("syncCode").value=genSyncCode()};
+document.getElementById("syncSave").onclick=()=>{
+  const v=document.getElementById("syncCode").value.trim().toUpperCase();
+  if(!/^[A-Z0-9]{4,32}$/.test(v)){toast("同步码需为 4-32 位字母或数字");return;}
+  localStorage.setItem(SYNC_CODE_KEY,v);
+  document.getElementById("syncCode").value=v;
+  toast("同步码已保存："+v);
+};
+document.getElementById("syncGo").onclick=syncNow;
+document.getElementById("migClose").onclick=closeMigrate;
+document.getElementById("mmask").onclick=e=>{if(e.target.id==="mmask")closeMigrate()};
+document.getElementById("migCopy").onclick=()=>{
+  const ta=document.getElementById("migUrl");
+  ta.select();ta.setSelectionRange(0,999999);
+  const done=()=>toast("链接已复制，发给新设备打开即可");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(done,()=>{
+      try{document.execCommand("copy");done()}catch(e){toast("请长按链接手动复制")}
+    });
+  }else{
+    try{document.execCommand("copy");done()}catch(e){toast("请长按链接手动复制")}
+  }
+};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeModal();}
+  if(e.key==="Enter"&&document.getElementById("mask").classList.contains("show"))saveModal()
+});
+
+restoreFromHash();
+render();
+</script>
+
+<script>
+/* PWA: 注册 Service Worker（仅 HTTPS / localhost 下生效） */
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function (err) {
+      console.warn("SW 注册失败:", err);
+    });
+  });
+}
+</script>
+</body>
+</html>
